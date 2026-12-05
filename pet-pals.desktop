@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Pet Pals
+GenericName=Pet Simulator Game
+Comment=Adopt, care for and play games with your pet. Works with screen readers.
+Exec=pet-pals
+Icon=face-smile
+Terminal=false
+Categories=Game;KidsGame;Simulation;Accessibility;GTK;
+Keywords=pet;dog;cat;game;trivia;blind;accessible;
