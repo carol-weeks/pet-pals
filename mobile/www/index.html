@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pet Pals</title>
+<meta name="description" content="Accessible pet simulator game for blind and sighted players">
+<meta name="theme-color" content="#ff9f43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pet Pals">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>🐾 Pet Pals</h1>
+  <!-- Latest game message. Screen readers (TalkBack, VoiceOver) announce it when it changes. -->
+  <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Welcome to Pet Pals!</p>
+</header>
+
+<nav aria-label="Game sections">
+  <ul id="tabs" class="tabs">
+    <li><button type="button" data-tab="home" aria-current="page">🏠 Home</button></li>
+    <li><button type="button" data-tab="care">🛁 Care</button></li>
+    <li><button type="button" data-tab="play">🎾 Play</button></li>
+    <li><button type="button" data-tab="games">🎲 Games</button></li>
+    <li><button type="button" data-tab="shop">🏪 Pet Shop</button></li>
+    <li><button type="button" data-tab="pets">🐾 Pets</button></li>
+    <li><button type="button" data-tab="settings">⚙️ Settings</button></li>
+  </ul>
+</nav>
+
+<main id="main">
+  <section id="home" aria-labelledby="h-home">
+    <h2 id="h-home" tabindex="-1">Home</h2>
+    <p id="pet-title" class="pet-title"></p>
+    <div id="face" class="face" role="img" aria-label="No pet yet"></div>
+    <p id="mood" class="mood"></p>
+    <div id="bars" class="bars"></div>
+    <p id="coins" class="big-text"></p>
+    <p id="streak" class="big-text"></p>
+    <figure class="quote-box">
+      <figcaption>Animal quote of the day</figcaption>
+      <blockquote id="quote"></blockquote>
+    </figure>
+    <div class="grid">
+      <button type="button" data-act="status">🔊 Read status</button>
+      <button type="button" data-act="daily">🔥 Daily quote and streak</button>
+      <button type="button" data-act="dailySound">🎵 Play today's sound</button>
+      <button type="button" data-act="switchPet">🔄 Switch pet</button>
+      <button type="button" data-act="help">❓ Help</button>
+    </div>
+  </section>
+
+  <section id="care" aria-labelledby="h-care" hidden>
+    <h2 id="h-care" tabindex="-1">Take care of your pet</h2>
+    <div class="grid">
+      <button type="button" data-act="feed">🍖 Feed</button>
+      <button type="button" data-act="water">💧 Give water</button>
+      <button type="button" data-act="bath">🛁 Bath time</button>
+      <button type="button" data-act="brush">🪮 Brush fur</button>
+      <button type="button" data-act="sleep" id="sleep-btn">💤 Nap time</button>
+      <button type="button" data-act="cleanHome">🧹 Clean the house</button>
+      <button type="button" data-act="medicine">💊 Give medicine</button>
+      <button type="button" data-act="useItem">🎒 Use an item</button>
+      <button type="button" data-act="vet">🩺 Visit the vet (15 coins)</button>
+      <button type="button" data-act="status">📋 Check-up report</button>
+    </div>
+  </section>
+
+  <section id="play" aria-labelledby="h-play" hidden>
+    <h2 id="h-play" tabindex="-1">Things to do with your pet</h2>
+    <div class="grid">
+      <button type="button" data-act="cuddle">🤗 Pet and cuddle</button>
+      <button type="button" data-act="fetch">🎾 Play fetch</button>
+      <button type="button" data-act="walk">🚶 Go for a walk</button>
+      <button type="button" data-act="teach">🎓 Teach a trick</button>
+      <button type="button" data-act="perform">⭐ Show off tricks</button>
+      <button type="button" data-act="talk">💬 Talk to your pet</button>
+      <button type="button" data-act="dance">💃 Dance party</button>
+      <button type="button" data-act="toy">🧸 Play with a toy</button>
+      <button type="button" data-act="dress">🎀 Dress up</button>
+      <button type="button" data-act="photo">📷 Take a photo</button>
+    </div>
+  </section>
+
+  <section id="games" aria-labelledby="h-games" hidden>
+    <h2 id="h-games" tabindex="-1">Mini games</h2>
+    <p>Win coins to spend in the Pet Shop!</p>
+    <div class="grid">
+      <button type="button" data-act="trivia">❓ Pet Trivia</button>
+      <button type="button" data-act="treatHunt">🦴 Treat Hunt</button>
+      <button type="button" data-act="hide">🙈 Hide and Seek</button>
+      <button type="button" data-act="simon">🧠 Pet Says</button>
+      <button type="button" data-act="rps">✊ Rock Paper Scissors</button>
+      <button type="button" data-act="scramble">🔤 Word Scramble</button>
+      <button type="button" data-act="math">➕ Math Snacks</button>
+    </div>
+  </section>
+
+  <section id="shop" aria-labelledby="h-shop" hidden>
+    <h2 id="h-shop" tabindex="-1">Pet Shop</h2>
+    <p id="shop-coins" class="big-text"></p>
+    <div class="grid">
+      <button type="button" data-act="bag">🎒 What is in my bag?</button>
+      <button type="button" data-act="useItem">🍎 Use an item</button>
+    </div>
+    <div id="shop-list"></div>
+  </section>
+
+  <section id="pets" aria-labelledby="h-pets" hidden>
+    <h2 id="h-pets" tabindex="-1">Your pets</h2>
+    <p>Tap a pet to play with it. You can have as many pets as you like.</p>
+    <ul id="pet-list" class="pet-list"></ul>
+    <div class="grid">
+      <button type="button" data-act="adopt">➕ Adopt a new pet</button>
+      <button type="button" data-act="rename">✏️ Rename pet</button>
+      <button type="button" data-act="setGender">♀♂ Girl or boy</button>
+      <button type="button" data-act="release">👋 Say goodbye</button>
+    </div>
+  </section>
+
+  <section id="settings" aria-labelledby="h-settings" hidden>
+    <h2 id="h-settings" tabindex="-1">Settings</h2>
+    <div class="setting">
+      <input type="checkbox" id="opt-speech">
+      <label for="opt-speech">Read messages aloud with the Pet Pals voice</label>
+    </div>
+    <p class="hint" id="speech-hint">Turn this off if you use TalkBack or VoiceOver, so you only hear one voice.</p>
+    <div class="setting">
+      <input type="checkbox" id="opt-large">
+      <label for="opt-large">Large text</label>
+    </div>
+    <div class="setting">
+      <input type="checkbox" id="opt-contrast">
+      <label for="opt-contrast">High contrast colors (yellow on black)</label>
+    </div>
+    <div class="setting">
+      <input type="checkbox" id="opt-sounds">
+      <label for="opt-sounds">Sound effects and the daily sound</label>
+    </div>
+    <div class="setting column">
+      <label for="opt-rate">Voice speed</label>
+      <input type="range" id="opt-rate" min="0.5" max="2" step="0.1" value="1" aria-describedby="rate-out">
+      <output id="rate-out" for="opt-rate">1.0 times normal speed</output>
+    </div>
+    <h3>Tips</h3>
+    <ul class="tips">
+      <li>Every message is read by TalkBack and VoiceOver. To hear it again, use Read status on the Home page.</li>
+      <li>In games, every answer is a button. On a keyboard, keys 1 to 4 pick answers.</li>
+      <li>Come back every day to grow your daily streak and earn bonus coins.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- One pop-up window used by games and choices. -->
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <h2 id="dlg-title" tabindex="-1"></h2>
+  <p id="dlg-live" class="dlg-live" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="dlg-body"></div>
+  <button type="button" id="dlg-close" class="close">Close</button>
+</dialog>
+
+<script src="data.js"></script>
+<script src="sounds.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

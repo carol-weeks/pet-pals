@@ -37,6 +37,17 @@ nix-build            # builds ./result/bin/pet-pals
 
 For development: `nix-shell --run "python3 pet_pals.py"`
 
+## Phone apps (Android and iPhone)
+
+The `mobile/` folder has Pet Pals for phones: the same game, rebuilt in HTML and JavaScript.
+
+- **Works with TalkBack (Android) and VoiceOver (iPhone):** every message is announced, all controls are real buttons with clear names, decorative emoji are hidden from screen readers, and focus moves into and out of pop-ups.
+- **Extras:** sound effects, a different **sound of the day** for each day of the week, the daily streak, the animal quote of the day, large text and high contrast.
+- `mobile/www`: the game. `mobile/tools/export_data.py` copies pets, trivia, shop items and quotes from `pet_pals.py`.
+- `mobile/android`: the Android app. Build it with `cd mobile/android && nix-shell sdk.nix --run ./build.sh` to get `build/PetPals.apk`. Keep `release.keystore` and `release.keystore.password` safe, because updates must be signed with the same key. They are not stored in git.
+- `mobile/ios`: the iPhone and iPad app (Swift). iPhone apps can only be built on a Mac, so GitHub builds it automatically (see `.github/workflows/mobile.yml`), and the unsigned `.ipa` is in each run's Artifacts. To put it on an iPhone, sign it with your Apple ID using a sideloading tool such as AltStore or Sideloadly, or on a Mac run `brew install xcodegen && cd mobile/ios && xcodegen generate`, open `PetPals.xcodeproj` in Xcode, choose your team, and press Run.
+- Ready-made APK and iPhone builds are attached to the GitHub **Releases** page.
+
 ## License
 
 Copyright (C) 2026 carol. Pet Pals is free software under the **GNU Affero General Public License v3.0** (AGPL-3.0). See [LICENSE](LICENSE).
