@@ -51,3 +51,8 @@ The `mobile/` folder has Pet Pals for phones: the same game, rebuilt in HTML and
 ## License
 
 Copyright (C) 2026 carol. Pet Pals is free software under the **GNU Affero General Public License v3.0** (AGPL-3.0). See [LICENSE](LICENSE).
+
+## Voices
+
+The desktop app can speak with any English voice in Speech Dispatcher (such as OpenEVV and RHVoice) or
+with classic eSpeak. Choose one in the "Voice for all my apps" list. Your choice works in all the apps.

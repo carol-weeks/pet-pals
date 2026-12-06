@@ -19,6 +19,8 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
+import app_voices  # noqa: E402
+
 APP_NAME = "Pet Pals"
 SAVE_DIR = os.path.join(GLib.get_user_data_dir(), "pet-pals")
 SAVE_FILE = os.path.join(SAVE_DIR, "save.json")
@@ -285,8 +287,7 @@ class Speaker:
             return
         self.stop()
         try:
-            self.proc = subprocess.Popen([self.exe, "-s", str(self.rate), "--", text],
-                                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            self.proc = app_voices.start(text, self.rate)
         except OSError:
             self.proc = None
 
@@ -1549,6 +1550,8 @@ class PetPals(Gtk.Window):
         rate.connect("value-changed", on_rate)
         box.pack_start(rate_lab, False, False, 0)
         box.pack_start(rate, False, False, 0)
+        box.pack_start(app_voices.voice_row(before=self.speaker.stop, get_rate=lambda: self.speaker.rate),
+                       False, False, 0)
 
         keys = Gtk.Label(xalign=0, wrap=True, selectable=True, label=(
             "Keyboard shortcuts:\n"
