@@ -27,6 +27,7 @@ An accessible pet simulator game for **blind and sighted players**, made with Py
   - **Alt + underlined letter** presses that button
   - **Keys 1 to 4** pick answers in games
 - Settings for **large text**, **high-contrast yellow-on-black colors** and **speech speed**.
+- The pet list keeps your place: it only changes the lines that change, so the screen reader is not interrupted after every action or by the one-minute timer (1.1.1).
 
 ## Running on NixOS
 

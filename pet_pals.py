@@ -1341,12 +1341,29 @@ class PetPals(Gtk.Window):
         self.add_page(box, "P_ets")
 
     def fill_pet_list(self):
-        for child in self.pet_list.get_children():
-            child.destroy()
+        """Show every pet in the list.
+
+        The list is filled after every action and once a minute. Rebuilding it each time took
+        the keyboard focus away from the screen reader user. Now an unchanged list is left
+        alone, and with the same number of pets only the changed lines are updated in place."""
+        texts = []
         for i, pet in enumerate(self.data["pets"]):
             mark = " (playing now)" if i == self.data["active"] else ""
             g = f"{pet['gender']} " if pet.get("gender") else ""
-            text = f"{SPECIES[pet['species']]['emoji']} {pet['name']}, {g}{pet['species']}, level {pet['level']}{mark}"
+            texts.append(f"{SPECIES[pet['species']]['emoji']} {pet['name']}, {g}{pet['species']}, level {pet['level']}{mark}")
+        rows = self.pet_list.get_children()
+        old = getattr(self, "_pet_texts", None)
+        if rows and old is not None and len(old) == len(texts) == len(rows):
+            for r, was, text in zip(rows, old, texts):
+                if was != text:
+                    r.get_child().set_text(text)
+                    name_widget(r, text.split(" ", 1)[1])
+            self._pet_texts = texts
+            return
+        self._pet_texts = texts
+        for child in rows:
+            child.destroy()
+        for text in texts:
             lab = Gtk.Label(label=text, xalign=0)
             lab.get_style_context().add_class("big")
             r = Gtk.ListBoxRow()
