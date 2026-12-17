@@ -2,7 +2,7 @@
 
 pkgs.python3Packages.buildPythonApplication {
   pname = "pet-pals";
-  version = "1.1.0";
+  version = "1.1.1";
   format = "other";
   src = ./.;
 
